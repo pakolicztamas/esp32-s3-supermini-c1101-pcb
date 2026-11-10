@@ -122,6 +122,35 @@ ESP32 3V3 (pin 17) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
    non-plated, but metal hardware can still contact the ground pour, so
    insulating washers are a good precaution.
 
+## 3D-printable enclosure
+
+A two-piece, screw-together enclosure is in [`enclosure/`](enclosure/).
+It has four PCB standoffs, a 14 × 7.5 mm USB-C opening, a Ø12 mm
+CC1101 SMA/antenna opening, lid ventilation slots over both modules, and
+a small power-LED window. The parametric OpenSCAD source and printable
+STLs are included.
+
+![Base with PCB fit check](previews/box_base_fit.png)
+
+| Enclosure item | Value |
+|---|---|
+| Base outside (walls only) | 65.4 × 58.4 × 26.4 mm |
+| Lid | 69.4 × 62.4 × 5.0 mm (3.0 mm plate + 2.0 mm lip) |
+| Assembled envelope | 69.4 × 62.4 × 29.4 mm |
+| PCB mounting | 4× Ø6 × 5 mm standoffs, M3 × 6 mm self-tapping screws |
+| Lid fixing | 4× M3 × 12 mm self-tapping screws |
+| USB-C opening | 14 × 7.5 mm rounded slot, centre x=17.54 mm |
+| CC1101 antenna opening | Ø12 mm, centre x=39.5 mm |
+| Print orientation | Base floor-down; lid outside/top-face-down; no supports required |
+
+The openings are positioned for standard 8.5 mm female headers (USB-C
+centre about 18.0 mm above the base floor, CC1101 SMA centre about
+15.7 mm). If you use low-profile or unusually tall headers, adjust
+`header_h` and the opening heights in
+[`enclosure/c1101pcb_box.scad`](enclosure/c1101pcb_box.scad). See
+[`enclosure/README.md`](enclosure/README.md) for print settings,
+assembly order and hardware notes.
+
 ## Firmware / bring-up
 
 Suggested ESP32-S3 pin constants:
@@ -269,7 +298,8 @@ c1101pcb/
 ├── gerbers/                 # fabrication output
 ├── c1101pcb_gerbers.zip     # zipped fabrication output
 ├── assembly/                # PCBWay SMT BOM, CPL, drawings and zip
-├── previews/                # top/bottom/routing previews
+├── enclosure/               # OpenSCAD source, STLs and print notes
+├── previews/                # board and enclosure previews
 ├── docs/                    # wiring diagram (SVG + PNG)
 ├── research/                # module photos and dimension references
 ├── BOM.csv
@@ -303,12 +333,17 @@ kicad-cli pcb export drill -o gerbers/ --format excellon \
 
 # After the board, previews and gerbers are current:
 PYTHONPATH=/usr/lib/python3/dist-packages python3 make_assembly_files.py
+
+# Re-export the enclosure STLs and preview images:
+./enclosure/make_enclosure.sh
 ```
 
 `make_assembly_files.py` writes the PCBWay BOM/CPL, annotated assembly
 drawings, and `assembly/c1101pcb_pcbway_assembly.zip`. It expects
 `previews/top.png`, `previews/bottom.png` and the files in `gerbers/` to
 be current; run the preview and Gerber steps first.
+`make_enclosure.sh` requires OpenSCAD 2021.01 or newer; it uses
+`xvfb-run` for PNG previews when no display is available.
 
 Install the Python preview/documentation dependencies with
 `python3 -m pip install -r requirements.txt`. The `pcbnew` module used by

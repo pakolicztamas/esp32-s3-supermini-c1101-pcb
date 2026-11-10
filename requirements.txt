@@ -7,6 +7,10 @@
 # also import `pcbnew`. That module is provided by KiCad 9 and is not
 # installable with pip. On Debian/Ubuntu, KiCad's Python path is usually:
 #   PYTHONPATH=/usr/lib/python3/dist-packages python3 generate_board.py
+#
+# The enclosure is generated with OpenSCAD (a system package), not pip:
+#   sudo apt install openscad
+# PNG previews also use xvfb-run when no display is available.
 
 CairoSVG==2.9.1
 Pillow==13.0.0
