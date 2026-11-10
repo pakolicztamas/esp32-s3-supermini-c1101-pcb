@@ -117,8 +117,8 @@ ESP32 3V3 (pin 17) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
 5. Insert the modules: ESP32 USB connector at the `USB` silk mark; CC1101
    SMA at the bottom edge, pin 1 at the top-right.
 6. Use **nylon M3 screws/standoffs or insulating washers**. The holes are
-   non-plated, but H1 is close to U1 pin 1; a metal screw head or washer
-   could touch the pad or the ground pour.
+   non-plated, but metal hardware can still contact the ground pour, so
+   insulating washers are a good precaution.
 
 ## Firmware / bring-up
 

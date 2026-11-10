@@ -165,7 +165,7 @@ def main():
 
     # ---- modules ---------------------------------------------------------
     u1 = load_custom(board, "ESP32-S3-SuperMini_Socket", "U1",
-                     "ESP32-S3-SuperMini", (15.0, 15.75), 0)
+                     "ESP32-S3-SuperMini", (17.54, 15.75), 0)
     u2 = load_custom(board, "CC1101_433MHz_Module_Socket", "U2",
                      "CC1101 433MHz", (39.5, 26.0), 180)
 
@@ -173,11 +173,11 @@ def main():
     r1 = load_fp(board, "Resistor_SMD.pretty", "R_0805_2012Metric",
                  "R1", "10k", (20.0, 18.0), 90)
     r2 = load_fp(board, "Resistor_SMD.pretty", "R_0805_2012Metric",
-                 "R2", "0R", (27.0, 10.0), 0)
+                 "R2", "0R", (29.5, 10.0), 0)
     r3 = load_fp(board, "Resistor_SMD.pretty", "R_0805_2012Metric",
-                 "R3", "1k", (26.0, 7.0), 0)
+                 "R3", "1k", (28.45, 7.0), 0)
     d1 = load_fp(board, "LED_SMD.pretty", "LED_0805_2012Metric",
-                 "D1", "PWR LED", (30.0, 7.0), 180)
+                 "D1", "PWR LED", (31.9, 7.0), 180)
     c1 = load_fp(board, "Capacitor_SMD.pretty", "C_0805_2012Metric",
                  "C1", "10uF", (49.0, 21.0), 90)
     c2 = load_fp(board, "Capacitor_SMD.pretty", "C_0805_2012Metric",
@@ -244,15 +244,16 @@ def main():
     def P(fp, num):
         return pcbnew.ToMM(fp.FindPadByNumber(num).GetPosition())
 
-    # +3V3 rail
+    # +3V3 rail.  The horizontal run sits between pads 17 and 18 of U1,
+    # then drops to R3 and continues to R2.
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.50,
-              [P(u1, 17), (24.5, 11.94), (24.5, 10.0), P(r2, 1)])
-    add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.50,
-              [(24.5, 10.0), (24.5, 7.0)])
+              [P(u1, 17), (22.5, 11.94), (22.5, 10.9)])
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.25,
-              [(24.5, 7.0), P(r3, 1)])
+              [(22.5, 10.9), (28.0, 10.9), P(r2, 1)])
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.25,
-              [P(u1, 17), (20.0, 11.94), P(r1, 2)])
+              [(27.5375, 10.9), P(r3, 1)])
+    add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.25,
+              [(22.5, 11.94), (20.0, 11.94), P(r1, 2)])
 
     # CC1101 supply, with 0R jumper R2 and local decoupling
     add_track(board, nets["CC_PWR"], pcbnew.F_Cu, 0.50,
@@ -272,7 +273,7 @@ def main():
     add_track(board, nets["MISO"], pcbnew.F_Cu, 0.25,
               [P(u1, 16), (33.5, 14.48), (33.5, 13.60), P(u2, 7)])
     add_track(board, nets["SCK"], pcbnew.F_Cu, 0.25,
-              [P(u1, 15), (23.5, 17.60), (36.96, 17.60),
+              [P(u1, 15), (25.7, 17.60), (36.96, 17.60),
                (36.96, 13.60), P(u2, 5)])
     add_track(board, nets["MOSI"], pcbnew.F_Cu, 0.25,
               [P(u1, 14), (39.5, 19.56), (39.5, 16.14), P(u2, 6)])
@@ -297,8 +298,8 @@ def main():
     add_via(board, nets["GND"], 49.0, 22.5)
     add_track(board, nets["GND"], pcbnew.F_Cu, 0.50, [P(c2, 1), (52.0, 22.5)])
     add_via(board, nets["GND"], 52.0, 22.5)
-    add_track(board, nets["GND"], pcbnew.F_Cu, 0.25, [P(d1, 1), (32.5, 7.0)])
-    add_via(board, nets["GND"], 32.5, 7.0)
+    add_track(board, nets["GND"], pcbnew.F_Cu, 0.25, [P(d1, 1), (34.0, 7.0)])
+    add_via(board, nets["GND"], 34.0, 7.0)
     for x, y in [(10.0, 2.0), (27.0, 2.0), (40.0, 2.0),
                  (2.0, 15.0), (2.0, 30.0), (53.0, 15.0), (53.0, 30.0),
                  (10.0, 46.0), (27.0, 46.0)]:
@@ -316,8 +317,8 @@ def main():
     add_rule_area(board, [(34.0, 38.0), (45.0, 38.0),
                           (45.0, 48.0), (34.0, 48.0)], both)
     # ESP32 PCB antenna
-    add_rule_area(board, [(8.0, 25.0), (22.0, 25.0),
-                          (22.0, 31.0), (8.0, 31.0)], both)
+    add_rule_area(board, [(10.54, 25.0), (24.54, 25.0),
+                          (24.54, 31.0), (10.54, 31.0)], both)
 
     # Copper-free ring around each M3 hole so the ground pours respect
     # the non-plated hole clearance.
@@ -331,14 +332,14 @@ def main():
 
     # ---- silkscreen ------------------------------------------------------
     add_text(board, "ESP32-S3 + CC1101 433MHz", 27.5, 1.6, 1.0, bold=True)
-    add_text(board, "USB", 9.8, 2.9, 0.8)
+    add_text(board, "USB", 12.34, 2.9, 0.8)
     add_text(board, "CC1101 433MHz", 39.5, 8.4, 0.8)
-    add_text(board, "U1", 15.0, 29.2, 0.8)
+    add_text(board, "U1", 17.54, 29.2, 0.8)
     add_text(board, "U2", 48.6, 31.0, 0.8)
-    add_text(board, "R2", 29.8, 10.0, 0.8)
+    add_text(board, "R2", 29.5, 8.7, 0.8)
     add_text(board, "C1", 49.0, 24.2, 0.8)
     add_text(board, "C2", 52.0, 24.2, 0.8)
-    add_text(board, "1", 7.0, 2.9, 0.8)
+    add_text(board, "1", 9.5, 2.9, 0.8)
     add_text(board, "1", 45.8, 11.2, 0.8)
 
     board.BuildConnectivity()
