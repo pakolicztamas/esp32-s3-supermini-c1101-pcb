@@ -246,6 +246,7 @@ c1101pcb/
 ├── research/                # module photos and dimension references
 ├── BOM.csv
 ├── drc.rpt
+├── requirements.txt         # Python preview/doc dependencies
 ├── generate_board.py        # board generator (pcbnew)
 ├── make_footprints.py       # custom footprint generator
 ├── make_previews.py         # PNG/SVG previews
@@ -272,10 +273,14 @@ kicad-cli pcb export drill -o gerbers/ --format excellon \
 (cd gerbers && python3 -m zipfile -c ../c1101pcb_gerbers.zip *)
 ```
 
-`make_previews.py` and `make_wiring_diagram.py` also need `cairosvg` (and
-Pillow for the side-by-side sheet). On this machine they are installed in
-`/tmp/opencode/venv`; run them with that interpreter if needed, e.g.
-`PYTHONPATH=/usr/lib/python3/dist-packages /tmp/opencode/venv/bin/python make_previews.py`.
+Install the Python preview/documentation dependencies with
+`python3 -m pip install -r requirements.txt`. The `pcbnew` module used by
+`generate_board.py` and `make_footprints.py` comes from KiCad 9, not pip.
+On Debian/Ubuntu, run the generators with KiCad's Python path, e.g.
+`PYTHONPATH=/usr/lib/python3/dist-packages python3 generate_board.py`.
+On this machine the preview dependencies are in `/tmp/opencode/venv`; run
+`PYTHONPATH=/usr/lib/python3/dist-packages /tmp/opencode/venv/bin/python make_previews.py`
+if needed.
 
 ## Notes and disclaimer
 

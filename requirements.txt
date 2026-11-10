@@ -1,0 +1,12 @@
+# Python packages used by the preview and documentation scripts.
+#
+# Install:
+#   python3 -m pip install -r requirements.txt
+#
+# Note: generate_board.py and make_footprints.py also import `pcbnew`.
+# That module is provided by KiCad 9 and is not installable with pip.
+# On Debian/Ubuntu, KiCad's Python path is usually:
+#   PYTHONPATH=/usr/lib/python3/dist-packages python3 generate_board.py
+
+CairoSVG==2.9.1
+Pillow==13.0.0
