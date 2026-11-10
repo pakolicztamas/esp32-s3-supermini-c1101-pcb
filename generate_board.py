@@ -316,10 +316,10 @@ def main():
     # SMA / antenna overhang
     add_rule_area(board, [(34.0, 38.0), (45.0, 38.0),
                           (45.0, 48.0), (34.0, 48.0)], both)
-    # ESP32 PCB antenna.  The cutout is 2.54 mm farther from the pin rows
-    # on each side than the previous 10.54..24.54 mm extent.
-    add_rule_area(board, [(13.08, 25.0), (22.00, 25.0),
-                          (22.00, 31.0), (13.08, 31.0)], both)
+    # ESP32 PCB antenna.  The cutout is 1.27 mm closer to the pin rows
+    # on each side than the previous 13.08..22.00 mm extent.
+    add_rule_area(board, [(11.81, 25.0), (23.27, 25.0),
+                          (23.27, 31.0), (11.81, 31.0)], both)
 
     # Copper-free ring around each M3 hole so the ground pours respect
     # the non-plated hole clearance.
