@@ -1,0 +1,7 @@
+Line#,Qty,Designator,MPN,Manufacturer,Description,Package,Type,LCSC Part #,Notes
+1,1,R1,RC0805FR-0710KL,YAGEO,10k 0805 1% 0.125W resistor,0805,SMD,C84376,CS/CSN pull-up to +3V3
+2,1,R2,RC0805JR-070RL,YAGEO,0 ohm 0805 5% 0.125W resistor,0805,SMD,C96345,CC1101 supply link; remove to isolate/measure
+3,1,R3,RC0805FR-071KL,YAGEO,1k 0805 1% 0.125W resistor,0805,SMD,C95781,Power LED series resistor
+4,1,D1,NCD0805R1,NationStar,"Red 0805 LED, 1.6-2.6V, 20mA",0805,SMD,C84256,"Power LED; pad 1 = cathode = right, pad 2 = anode = left"
+5,1,C1,CL21A106KPFNNNE,Samsung Electro-Mechanics,10uF 0805 10V X5R ceramic capacitor,0805,SMD,C17024,CC1101 bulk decoupling
+6,1,C2,CC0805KRX7R9BB104,YAGEO,100nF 0805 50V X7R ceramic capacitor,0805,SMD,C49678,CC1101 high-frequency decoupling

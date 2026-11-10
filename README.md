@@ -112,6 +112,8 @@ ESP32 3V3 (pin 17) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
    up, on the top side.
 3. Solder R2, R3, D1, C1 and C2. D1 is placed with its **anode on the
    left** (toward R3) and **cathode on the right** (toward the GND via).
+   See [`assembly/assembly_top.pdf`](assembly/assembly_top.pdf) for the
+   annotated SMT placement and polarity.
 4. Inspect for bridges, especially around the CC1101 header and the
    ground stitching vias.
 5. Insert the modules: ESP32 USB connector at the `USB` silk mark; CC1101
@@ -218,6 +220,28 @@ The `gerbers/` directory contains:
 
 A ready-to-upload archive is at **`c1101pcb_gerbers.zip`**.
 
+### SMT assembly files (PCBWay)
+
+A ready-to-upload SMT package is in [`assembly/`](assembly/):
+
+| File | Purpose |
+|---|---|
+| `PCBWay_BOM.csv` | Turn-key BOM for the six top-side 0805 parts |
+| `PCBWay_CPL.csv` | Centroid/pick-and-place file, top side, mm |
+| `assembly_top.pdf` | Annotated top assembly drawing with LED polarity |
+| `assembly_bottom.pdf` | Bottom reference; no SMT parts |
+| `c1101pcb_pcbway_assembly.zip` | Gerbers, drill files, BOM, CPL and drawings |
+
+Only **R1, R2, R3, D1, C1 and C2** are SMT. The U1/U2 2.54 mm
+sockets, H1–H4 mounting holes, and the user-supplied modules are not
+in the assembly BOM/CPL. The CPL uses the bottom-left board corner as
+`(0,0)`, with X to the right, Y upwards and millimetres as the unit;
+this matches KiCad's position export when the drill/place origin is at
+the bottom-left corner. D1 is a red 0805 LED: pad 1 is the cathode on
+the right (GND) and pad 2 is the anode on the left (LED_A). Suggested
+MPNs and LCSC numbers are in the BOM; confirm sourcing and LED polarity
+before ordering.
+
 Suggested order settings: 2 layers, 1.6 mm FR4, 1 oz copper, HASL or
 ENIG, min trace/space 0.20/0.20 mm, min drill 0.30 mm. The paste layer is
 included for completeness; it is only needed if you order SMT assembly of
@@ -228,8 +252,11 @@ The final DRC report is [`drc.rpt`](drc.rpt):
 
 ## Bill of materials
 
-See [`BOM.csv`](BOM.csv). The ESP32-S3 SuperMini and CC1101 modules are
-user-supplied and plug into the two sockets.
+See [`BOM.csv`](BOM.csv) for the complete board/module BOM. The
+SMT-only turn-key BOM with suggested MPNs and LCSC part numbers is
+[`assembly/PCBWay_BOM.csv`](assembly/PCBWay_BOM.csv). The ESP32-S3
+SuperMini and CC1101 modules are user-supplied and plug into the two
+sockets.
 
 ## Project files and regeneration
 
@@ -241,6 +268,7 @@ c1101pcb/
 ├── fp-lib-table             # local footprint library table
 ├── gerbers/                 # fabrication output
 ├── c1101pcb_gerbers.zip     # zipped fabrication output
+├── assembly/                # PCBWay SMT BOM, CPL, drawings and zip
 ├── previews/                # top/bottom/routing previews
 ├── docs/                    # wiring diagram (SVG + PNG)
 ├── research/                # module photos and dimension references
@@ -250,6 +278,7 @@ c1101pcb/
 ├── generate_board.py        # board generator (pcbnew)
 ├── make_footprints.py       # custom footprint generator
 ├── make_previews.py         # PNG/SVG previews
+├── make_assembly_files.py   # PCBWay SMT assembly package generator
 └── make_wiring_diagram.py   # wiring diagram
 ```
 
@@ -271,11 +300,20 @@ kicad-cli pcb export drill -o gerbers/ --format excellon \
   --excellon-separate-th c1101pcb.kicad_pcb
 
 (cd gerbers && python3 -m zipfile -c ../c1101pcb_gerbers.zip *)
+
+# After the board, previews and gerbers are current:
+PYTHONPATH=/usr/lib/python3/dist-packages python3 make_assembly_files.py
 ```
+
+`make_assembly_files.py` writes the PCBWay BOM/CPL, annotated assembly
+drawings, and `assembly/c1101pcb_pcbway_assembly.zip`. It expects
+`previews/top.png`, `previews/bottom.png` and the files in `gerbers/` to
+be current; run the preview and Gerber steps first.
 
 Install the Python preview/documentation dependencies with
 `python3 -m pip install -r requirements.txt`. The `pcbnew` module used by
-`generate_board.py` and `make_footprints.py` comes from KiCad 9, not pip.
+`generate_board.py`, `make_footprints.py` and `make_assembly_files.py`
+comes from KiCad 9, not pip.
 On Debian/Ubuntu, run the generators with KiCad's Python path, e.g.
 `PYTHONPATH=/usr/lib/python3/dist-packages python3 generate_board.py`.
 On this machine the preview dependencies are in `/tmp/opencode/venv`; run
