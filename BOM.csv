@@ -1,0 +1,13 @@
+Reference,Quantity,Value,Footprint,Package,Notes
+U1,1,ESP32-S3 SuperMini socket,ESP32-S3-SuperMini_Socket,2x10 2.54 mm female header,Module not included; solder socket with openings up
+U2,1,CC1101 433 MHz module socket,CC1101_433MHz_Module_Socket,2x4 2.54 mm female header,Module not included; verify module pinout before inserting
+R1,1,10k,Resistor_SMD:R_0805_2012Metric,0805,CS/CSN pull-up to +3V3; fitted under the ESP32 module
+R2,1,0R,Resistor_SMD:R_0805_2012Metric,0805,CC1101 supply link; remove to isolate the radio or measure current
+R3,1,1k,Resistor_SMD:R_0805_2012Metric,0805,Power LED series resistor
+D1,1,Power LED,LED_SMD:LED_0805_2012Metric,0805,Anode left / cathode right as placed; colour optional
+C1,1,10uF,Capacitor_SMD:C_0805_2012Metric,0805,>=10 V X5R/X7R; CC1101 bulk decoupling
+C2,1,100nF,Capacitor_SMD:C_0805_2012Metric,0805,50 V X7R; CC1101 high-frequency decoupling
+H1-H4,4,M3 mounting hole,MountingHole_3.2mm_M3,3.2 mm NPTH,Nylon screws/washers recommended
+PCB,1,c1101pcb,55 x 48 mm 2-layer,1.6 mm FR4,1 oz copper; HASL or ENIG
+M1,1,ESP32-S3 SuperMini module,-,-,User-supplied; plugs into U1
+M2,1,CC1101 433 MHz module,-,-,User-supplied; plugs into U2

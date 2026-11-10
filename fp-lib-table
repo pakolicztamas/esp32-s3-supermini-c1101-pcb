@@ -1,0 +1,8 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "c1101pcb")
+       (type "KiCad")
+       (uri "${KIPRJMOD}/c1101pcb.pretty")
+       (options "")
+       (descr "Custom ESP32-S3 SuperMini and CC1101 module sockets"))
+)
