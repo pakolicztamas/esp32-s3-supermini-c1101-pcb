@@ -480,7 +480,7 @@ before placing a turn-key order.
 
 ## Not fitted by PCBWay
 
-- **U1** — 2×10, 2.54 mm ESP32-S3 SuperMini socket (THT)
+- **U1** — 2×9, 2.54 mm ESP32-S3 SuperMini socket (THT)
 - **U2** — 2×4, 2.54 mm CC1101 module socket (THT)
 - **H1–H4** — M3 non-plated mounting holes
 - **M1 / M2** — user-supplied ESP32-S3 SuperMini and CC1101 modules

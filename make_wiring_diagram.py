@@ -163,16 +163,15 @@ def main():
                     MUTED, anchor="middle"))
 
     esp = [
-        ("20", "BAT", 170, None),
-        ("19", "5V", 230, None),
-        ("18", "GND", 290, C_GND),
-        ("17", "3V3", 350, C_3V3),
-        ("16", "GPIO13", 430, C_MISO),
-        ("15", "GPIO12", 490, C_SCK),
-        ("14", "GPIO11", 550, C_MOSI),
-        ("13", "GPIO10", 610, C_CS),
-        ("12", "GPIO9", 670, C_GDO0),
-        ("11", "GPIO8", 730, C_GDO2),
+        ("18", "5V", 230, None),
+        ("17", "GND", 290, C_GND),
+        ("16", "3V3", 350, C_3V3),
+        ("15", "GPIO13", 430, C_MISO),
+        ("14", "GPIO12", 490, C_SCK),
+        ("13", "GPIO11", 550, C_MOSI),
+        ("12", "GPIO10", 610, C_CS),
+        ("11", "GPIO9", 670, C_GDO0),
+        ("10", "GPIO8", 730, C_GDO2),
     ]
     for num, name, y, color in esp:
         out.append(rect(505, y - 8, 22, 16, fill="#ffffff", stroke=BORDER,
@@ -186,8 +185,10 @@ def main():
 
     out.append(text(295, 778, "Left header not used:", 14, MUTED,
                     anchor="middle", weight="bold"))
-    out.append(text(295, 800, "GPIO48 (onboard RGB LED), TX, RX, GPIO1\u2013GPIO7",
+    out.append(text(295, 800, "TX, RX, GPIO1\u2013GPIO7",
                     13, MUTED, anchor="middle"))
+    out.append(text(295, 818, "GPIO48 drives the onboard RGB LED",
+                    11, MUTED, anchor="middle"))
 
     cc = [
         ("1", "GND", 290, C_GND),

@@ -17,7 +17,7 @@ removed or swapped.
 | Minimum trace / space | 0.20 mm / 0.20 mm (signals routed at 0.25 mm, power at 0.50 mm) |
 | Vias | 0.60 mm diameter / 0.30 mm drill |
 | Mounting | 4 × M3 non-plated holes, 3.2 mm, 4 mm from the board edges |
-| Module sockets | U1: 2×10, 2.54 mm; U2: 2×4, 2.54 mm |
+| Module sockets | U1: 2×9, 2.54 mm; U2: 2×4, 2.54 mm |
 | DRC status | 0 violations, 0 unconnected pads (KiCad 9.0.2) |
 | RF | 433 MHz ISM; SMA is on the CC1101 module, not on the carrier |
 
@@ -47,11 +47,11 @@ connection list.
 Viewed from the top with the **USB connector at the top**:
 
 - Pin 1 is the **top-left** pad.
-- Pins **1–10** run down the left header.
-- Pin **11** is the **bottom-right** pad; pins **11–20** run up the right
+- Pins **1–9** run down the left header.
+- Pin **10** is the **bottom-right** pad; pins **10–18** run up the right
   header.
-- This board uses only the **right header (pins 11–20)**. The left header
-  (GPIO48, TX, RX, GPIO1–GPIO7) is not connected.
+- This board uses only the **right header (pins 10–18)**. The left header
+  (TX, RX, GPIO1–GPIO7) is not connected.
 - GPIO48 also drives the onboard RGB LED on many SuperMini variants.
 
 ### CC1101 module orientation
@@ -70,23 +70,22 @@ The board silk marks `USB` at the ESP32 end, `1` at ESP32 pin 1, and `1` next to
 
 | ESP32 pin | ESP32 silk | ESP32 GPIO | Net | CC1101 pin | CC1101 signal | Notes |
 |---:|---|---|---|---:|---|---|
-| 20 | BAT | — | — | — | — | Not connected |
-| 19 | 5V | — | — | — | — | Not connected; the board is powered through the ESP32 USB connector |
-| 18 | GND | — | GND | 1 | GND | Ground pour / plane |
-| 17 | 3V3 | — | +3V3 → CC_PWR | 2 | VCC | Through R2 (0 Ω); C1/C2 decoupling |
-| 16 | 13 | GPIO13 | MISO | 7 | MISO | SPI data from radio to ESP32 |
-| 15 | 12 | GPIO12 | SCK | 5 | SCK | SPI clock |
-| 14 | 11 | GPIO11 | MOSI | 6 | MOSI | SPI data from ESP32 to radio |
-| 13 | 10 | GPIO10 | CS | 4 | CSN | Chip select, active low; R1 10 kΩ pull-up to +3V3 |
-| 12 | 9 | GPIO9 | GDO0 | 3 | GDO0 | General-purpose digital I/O / packet interrupt |
-| 11 | 8 | GPIO8 | GDO2 | 8 | GDO2 | General-purpose digital I/O / carrier sense |
+| 18 | 5V | — | — | — | — | Not connected; the board is powered through the ESP32 USB connector |
+| 17 | GND | — | GND | 1 | GND | Ground pour / plane |
+| 16 | 3V3 | — | +3V3 → CC_PWR | 2 | VCC | Through R2 (0 Ω); C1/C2 decoupling |
+| 15 | 13 | GPIO13 | MISO | 7 | MISO | SPI data from radio to ESP32 |
+| 14 | 12 | GPIO12 | SCK | 5 | SCK | SPI clock |
+| 13 | 11 | GPIO11 | MOSI | 6 | MOSI | SPI data from ESP32 to radio |
+| 12 | 10 | GPIO10 | CS | 4 | CSN | Chip select, active low; R1 10 kΩ pull-up to +3V3 |
+| 11 | 9 | GPIO9 | GDO0 | 3 | GDO0 | General-purpose digital I/O / packet interrupt |
+| 10 | 8 | GPIO8 | GDO2 | 8 | GDO2 | General-purpose digital I/O / carrier sense |
 
 All signals are **3.3 V logic**. No level shifters are required.
 
 ## Power
 
 ```
-ESP32 3V3 (pin 17) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
+ESP32 3V3 (pin 16) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
                                   │
                           C1 10µF ─┴─ C2 100nF ── GND
 ```
@@ -108,7 +107,7 @@ ESP32 3V3 (pin 17) ── R2 0Ω ── CC_PWR ── CC1101 VCC (pin 2)
 
 1. Solder **R1** first. It sits on the top layer under the ESP32 module,
    between the two socket rows.
-2. Solder the **U1 2×10** and **U2 2×4 female headers**, openings facing
+2. Solder the **U1 2×9** and **U2 2×4 female headers**, openings facing
    up, on the top side.
 3. Solder R2, R3, D1, C1 and C2. D1 is placed with its **anode on the
    left** (toward R3) and **cathode on the right** (toward the GND via).

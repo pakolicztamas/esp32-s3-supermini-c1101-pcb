@@ -165,7 +165,7 @@ def main():
 
     # ---- modules ---------------------------------------------------------
     u1 = load_custom(board, "ESP32-S3-SuperMini_Socket", "U1",
-                     "ESP32-S3-SuperMini", (17.54, 15.75), 0)
+                     "ESP32-S3-SuperMini", (17.54, 17.02), 0)
     u2 = load_custom(board, "CC1101_433MHz_Module_Socket", "U2",
                      "CC1101 433MHz", (39.5, 26.0), 180)
 
@@ -200,8 +200,8 @@ def main():
     # ---- nets on pads ----------------------------------------------------
     # ESP32-S3 SuperMini: see README for the physical pin order.
     u1_nets = {
-        "11": "GDO2", "12": "GDO0", "13": "CS", "14": "MOSI",
-        "15": "SCK", "16": "MISO", "17": "+3V3", "18": "GND",
+        "10": "GDO2", "11": "GDO0", "12": "CS", "13": "MOSI",
+        "14": "SCK", "15": "MISO", "16": "+3V3", "17": "GND",
     }
     for num, name in u1_nets.items():
         u1.FindPadByNumber(num).SetNet(nets[name])
@@ -244,10 +244,10 @@ def main():
     def P(fp, num):
         return pcbnew.ToMM(fp.FindPadByNumber(num).GetPosition())
 
-    # +3V3 rail.  The horizontal run sits between pads 17 and 18 of U1,
+    # +3V3 rail.  The horizontal run sits between pads 16 and 17 of U1,
     # then drops to R3 and continues to R2.
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.50,
-              [P(u1, 17), (22.5, 11.94), (22.5, 10.9)])
+              [P(u1, 16), (22.5, 11.94), (22.5, 10.9)])
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.25,
               [(22.5, 10.9), (28.0, 10.9), P(r2, 1)])
     add_track(board, nets["+3V3"], pcbnew.F_Cu, 0.25,
@@ -265,27 +265,27 @@ def main():
 
     # CS pull-up and CC1101 CSN
     add_track(board, nets["CS"], pcbnew.F_Cu, 0.25,
-              [P(r1, 1), (20.0, 22.1), P(u1, 13)])
+              [P(r1, 1), (20.0, 22.1), P(u1, 12)])
     add_track(board, nets["CS"], pcbnew.F_Cu, 0.25,
-              [P(u1, 13), (41.5, 22.1), (41.5, 16.14), P(u2, 4)])
+              [P(u1, 12), (41.5, 22.1), (41.5, 16.14), P(u2, 4)])
 
     # SPI staircase (top layer)
     add_track(board, nets["MISO"], pcbnew.F_Cu, 0.25,
-              [P(u1, 16), (33.5, 14.48), (33.5, 13.60), P(u2, 7)])
+              [P(u1, 15), (33.5, 14.48), (33.5, 13.60), P(u2, 7)])
     add_track(board, nets["SCK"], pcbnew.F_Cu, 0.25,
-              [P(u1, 15), (25.7, 17.60), (36.96, 17.60),
+              [P(u1, 14), (25.7, 17.60), (36.96, 17.60),
                (36.96, 13.60), P(u2, 5)])
     add_track(board, nets["MOSI"], pcbnew.F_Cu, 0.25,
-              [P(u1, 14), (39.5, 19.56), (39.5, 16.14), P(u2, 6)])
+              [P(u1, 13), (39.5, 19.56), (39.5, 16.14), P(u2, 6)])
 
     # GDO0 uses the right-hand channel between pads 2/4 and 1/3.
     add_track(board, nets["GDO0"], pcbnew.F_Cu, 0.25,
-              [P(u1, 12), (42.04, 24.64), (42.04, 13.60), P(u2, 3)])
+              [P(u1, 11), (42.04, 24.64), (42.04, 13.60), P(u2, 3)])
 
     # GDO2 has to cross the staircase: direct bottom-layer link between
     # the two through-hole pads.
     add_track(board, nets["GDO2"], pcbnew.B_Cu, 0.25,
-              [P(u1, 11), P(u2, 8)])
+              [P(u1, 10), P(u2, 8)])
 
     # LED branch
     add_track(board, nets["LED_A"], pcbnew.F_Cu, 0.25,
@@ -340,7 +340,7 @@ def main():
     add_text(board, "R2", 29.5, 8.7, 0.8)
     add_text(board, "C1", 49.0, 24.2, 0.8)
     add_text(board, "C2", 52.0, 24.2, 0.8)
-    add_text(board, "1", 9.5, 2.9, 0.8)
+    add_text(board, "1", 9.5, 4.17, 0.8)
     add_text(board, "1", 45.8, 11.2, 0.8)
 
     board.BuildConnectivity()

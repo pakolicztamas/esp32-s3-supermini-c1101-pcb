@@ -272,16 +272,16 @@ module mockup() {
         translate([0, 0, standoff_h])
             cube([pcb_w, pcb_h, pcb_t]);
 
-    // ESP32-S3 SuperMini female headers (two 1x10 strips)
+    // ESP32-S3 SuperMini female headers (two 1x9 strips)
     color([0.1, 0.1, 0.1, 0.5]) {
-        board_box(8.65, 3.05, 2.54, 25.4, pcb_top, header_h);
-        board_box(23.89, 3.05, 2.54, 25.4, pcb_top, header_h);
+        board_box(8.65, 6.86, 2.54, 20.32, pcb_top, header_h);
+        board_box(23.89, 6.86, 2.54, 20.32, pcb_top, header_h);
     }
 
     // ESP32-S3 module PCB and USB-C connector
     color([0.1, 0.35, 0.8, 0.35]) {
-        board_box(8.54, 4.0, 18.0, 23.5, module_pcb_bottom, module_pcb_t);
-        board_box(13.0, 3.4, 9.0, 7.0, module_pcb_top, 3.5);
+        board_box(8.54, 5.27, 18.0, 23.5, module_pcb_bottom, module_pcb_t);
+        board_box(13.0, 4.67, 9.0, 7.0, module_pcb_top, 3.5);
     }
 
     // CC1101 2x4 female header
