@@ -17,7 +17,8 @@ wall and the CC1101 SMA/antenna passes through the bottom wall.
 | `c1101pcb_box_base.stl` | Printable base, oriented floor-down. |
 | `c1101pcb_box_lid.stl` | Printable lid, oriented outside/top-face-down. |
 | `make_enclosure.sh` | Re-exports the STLs and preview images. |
-| `../previews/box_base_fit.png` | Base + translucent PCB/module fit check. |
+| `../previews/box_base_fit.png` | Base + translucent PCB/module fit check, USB end. |
+| `../previews/box_base_antenna.png` | Base + mock-up viewed from the CC1101 antenna end. |
 | `../previews/box_lid_preview.png` | Lid outside view. |
 | `../previews/box_assembly.png` | Exploded assembly preview. |
 
@@ -25,42 +26,45 @@ wall and the CC1101 SMA/antenna passes through the bottom wall.
 
 | Item | Value |
 |---|---|
-| Base outside (walls only) | 65.4 × 58.4 × 26.4 mm |
-| Base envelope including screw-boss bulges | 68.2 × 61.2 × 26.4 mm |
+| Base outside (walls only) | 65.4 × 58.4 × 28.4 mm |
+| Base envelope including screw-boss bulges | 68.2 × 61.2 × 28.4 mm |
 | Lid | 69.4 × 62.4 × 5.0 mm (3.0 mm plate + 2.0 mm lip) |
-| Assembled envelope | 69.4 × 62.4 × 29.4 mm |
-| PCB cavity | 59 × 52 × 24 mm |
+| Assembled envelope | 69.4 × 62.4 × 31.4 mm |
+| PCB cavity | 59 × 52 × 26 mm |
 | PCB position | board x=0…55, y=0…48; PCB bottom 5 mm above the inside floor |
 | PCB standoffs | 4× Ø6 × 5 mm high, Ø2.7 mm × 5 mm deep pilot |
 | Lid screws | 4× M3 self-tapping, 12 mm long, Ø2.7 mm × 12 mm deep pilot |
 | PCB screws | 4× M3 self-tapping, 6 mm long, through the 3.2 mm PCB holes |
-| USB-C opening | 14 × 7.5 mm rounded slot, centre x=17.54 mm, z=18.0 mm |
-| CC1101 antenna opening | Ø12 mm, centre x=39.5 mm, z=15.7 mm |
+| USB-C opening | 14 × 7.5 mm rounded slot, centre x=17.54 mm, z=20.0 mm |
+| CC1101 antenna opening | Ø12 mm, centre x=39.5 mm, z=17.7 mm |
 | Lid vents | 5 slots over the ESP32-S3, 4 slots over the CC1101 |
 | Power-LED window | Ø3 mm through-hole with a Ø5 × 0.8 mm lens recess |
 
 The board coordinates match the KiCad PCB: +X is to the right, +Y is toward
-the CC1101 end, and z=0 is the top of the base floor.
+the CC1101 end, and z=0 is the top of the base floor.  The model mirrors the
+KiCad Y axis (`board_y()` in the `.scad` file) so its top view matches the
+KiCad top view: the ESP32 USB end is at the top, and the CC1101 antenna is at
+the bottom.
 
 ## Module stack-up assumed
 
-The openings are positioned for the **usual 2.54 mm female headers**, which are
-about 8.5 mm tall:
+The openings are positioned for the **usual 2.54 mm female headers**, here a
+10.5 mm tall variant:
 
 ```
 PCB top                         z = 6.6 mm
-female header                   +8.5 mm
-module PCB bottom               z = 15.1 mm
-module PCB (≈1.2 mm)            z = 16.3 mm
-USB-C connector centre          z ≈ 18.0 mm
-CC1101 SMA centre               z ≈ 15.7 mm
+female header                   +10.5 mm
+module PCB bottom               z = 17.1 mm
+module PCB (≈1.2 mm)            z = 18.3 mm
+USB-C connector centre          z ≈ 20.0 mm
+CC1101 SMA centre               z ≈ 17.7 mm
 ```
 
 The USB opening has roughly ±2 mm vertical margin, and the antenna opening is
 generous around the SMA barrel.  If you use very low-profile headers, or a
 different module variant, change `header_h`, then re-check `usb_center_z` and
-`sma_center_z` in the `.scad` file and re-export.  The lid lip is 2.2 mm above
-the tallest modelled module part.
+`sma_center_z` in the `.scad` file and re-export.  The lid underside is
+4.2 mm above the tallest modelled module part (the USB-C connector).
 
 ## Printing
 
