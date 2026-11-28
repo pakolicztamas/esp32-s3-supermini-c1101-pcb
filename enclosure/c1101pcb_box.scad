@@ -30,7 +30,7 @@ pcb_t = 1.6;
 // assumed to be 8.5 mm tall; the module PCBs are ~1.2 mm thick.
 standoff_h = 5.0;
 pcb_top = standoff_h + pcb_t;             // 6.6 mm
-header_h = 8.5;
+header_h = 10.5;
 module_pcb_t = 1.2;
 module_pcb_bottom = pcb_top + header_h;   // 15.1 mm
 module_pcb_top = module_pcb_bottom + module_pcb_t; // 16.3 mm
@@ -43,7 +43,7 @@ sma_center_z = module_pcb_bottom + 0.6;   // 15.7 mm
 clearance = 2.0;          // PCB edge to inside wall
 wall = 3.2;
 floor_t = 2.4;
-inner_h = 24.0;           // floor top to base rim
+inner_h = 26.0;           // floor top to base rim
 
 // PCB mounting holes (same coordinates as the KiCad board)
 pcb_holes = [[4.0, 4.0], [51.0, 4.0], [4.0, 44.0], [51.0, 44.0]];
