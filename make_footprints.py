@@ -71,11 +71,13 @@ def new_fp(name, reference, value):
 
 def make_esp():
     fp = new_fp("ESP32-S3-SuperMini_Socket", "U1", "ESP32-S3-SuperMini")
-    # 2 x 10, 2.54 mm pitch, 15.24 mm row spacing, module body 18 x 23.5 mm.
-    for i in range(1, 11):
-        add_tht_pad(fp, i, -7.62, -11.43 + (i - 1) * 2.54)
-    for i in range(11, 21):
-        add_tht_pad(fp, i, 7.62, 11.43 - (i - 11) * 2.54)
+    # 2 x 9, 2.54 mm pitch, 15.24 mm row spacing, module body 18 x 23.5 mm.
+    # The 18-pin module has nine pins per side; the pin field is centred on
+    # the 23.5 mm body, leaving 1.59 mm of body beyond the end pins.
+    for i in range(1, 10):
+        add_tht_pad(fp, i, -7.62, -10.16 + (i - 1) * 2.54)
+    for i in range(10, 19):
+        add_tht_pad(fp, i, 7.62, 10.16 - (i - 10) * 2.54)
     # No silk body outline: the module covers this area when plugged in.
     # The outline is kept on the fabrication layer only.
     add_rect(fp, -9.0, -11.75, 9.0, 11.75, pcbnew.F_Fab, 0.10)
