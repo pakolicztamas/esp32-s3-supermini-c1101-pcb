@@ -134,18 +134,18 @@ STLs are included.
 
 | Enclosure item | Value |
 |---|---|
-| Base outside (walls only) | 65.4 × 58.4 × 26.4 mm |
+| Base outside (walls only) | 65.4 × 58.4 × 28.4 mm |
 | Lid | 69.4 × 62.4 × 5.0 mm (3.0 mm plate + 2.0 mm lip) |
-| Assembled envelope | 69.4 × 62.4 × 29.4 mm |
+| Assembled envelope | 69.4 × 62.4 × 31.4 mm |
 | PCB mounting | 4× Ø6 × 5 mm standoffs, M3 × 6 mm self-tapping screws |
 | Lid fixing | 4× M3 × 12 mm self-tapping screws |
 | USB-C opening | 14 × 7.5 mm rounded slot, centre x=17.54 mm |
 | CC1101 antenna opening | Ø12 mm, centre x=39.5 mm |
 | Print orientation | Base floor-down; lid outside/top-face-down; no supports required |
 
-The openings are positioned for standard 8.5 mm female headers (USB-C
-centre about 18.0 mm above the base floor, CC1101 SMA centre about
-15.7 mm). If you use low-profile or unusually tall headers, adjust
+The openings are positioned for standard 10.5 mm female headers (USB-C
+centre about 20.0 mm above the base floor, CC1101 SMA centre about
+17.7 mm). If you use low-profile or unusually tall headers, adjust
 `header_h` and the opening heights in
 [`enclosure/c1101pcb_box.scad`](enclosure/c1101pcb_box.scad). See
 [`enclosure/README.md`](enclosure/README.md) for print settings,

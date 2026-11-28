@@ -2,9 +2,12 @@
 // Two-piece, print-in-place-free enclosure for the ESP32-S3 SuperMini +
 // CC1101 433 MHz carrier board in this repository.
 //
-// Coordinate system matches the KiCad board:
-//   +X = right, +Y = toward the CC1101 antenna edge, +Z = up.
-//   The PCB outline is x=0..55, y=0..48.  The PCB bottom sits at z=5.
+// Coordinate system:
+//   +X = right, +Z = up, and +Y is the top of the KiCad top view.  KiCad
+//   stores +Y downward, so board Y coordinates are mirrored into this model
+//   with board_y().  The PCB outline is x=0..55, y=0..48, the ESP32 USB end
+//   is at KiCad y=0 (the +Y side here), and the CC1101 antenna is at KiCad
+//   y=48 (the -Y side here).  The PCB bottom sits at z=5.
 //
 // Print:
 //   base: floor on the bed
@@ -26,16 +29,23 @@ pcb_w = 55.0;
 pcb_h = 48.0;
 pcb_t = 1.6;
 
-// The PCB sits on 5 mm standoffs.  Standard 2.54 mm female headers are
-// assumed to be 8.5 mm tall; the module PCBs are ~1.2 mm thick.
+// KiCad board coordinates have +Y downward in the top view, while OpenSCAD
+// has +Y upward.  Mirror the board Y coordinate so the enclosure is modelled
+// from the PCB top side (the USB end stays at the same end as the KiCad top
+// view).  Without this, the USB and antenna openings end up on the wrong
+// short walls.
+function board_y(y) = pcb_h - y;
+
+// The PCB sits on 5 mm standoffs.  The current module stack uses 10.5 mm
+// female headers (a common tall variant); the module PCBs are ~1.2 mm thick.
 standoff_h = 5.0;
 pcb_top = standoff_h + pcb_t;             // 6.6 mm
 header_h = 10.5;
 module_pcb_t = 1.2;
-module_pcb_bottom = pcb_top + header_h;   // 15.1 mm
-module_pcb_top = module_pcb_bottom + module_pcb_t; // 16.3 mm
-usb_center_z = module_pcb_top + 1.7;      // 18.0 mm
-sma_center_z = module_pcb_bottom + 0.6;   // 15.7 mm
+module_pcb_bottom = pcb_top + header_h;   // 17.1 mm
+module_pcb_top = module_pcb_bottom + module_pcb_t; // 18.3 mm
+usb_center_z = module_pcb_top + 1.7;      // 20.0 mm
+sma_center_z = module_pcb_bottom + 0.6;   // 17.7 mm
 
 // --------------------------------------------------------------------------
 // Box parameters
@@ -45,8 +55,11 @@ wall = 3.2;
 floor_t = 2.4;
 inner_h = 26.0;           // floor top to base rim
 
-// PCB mounting holes (same coordinates as the KiCad board)
-pcb_holes = [[4.0, 4.0], [51.0, 4.0], [4.0, 44.0], [51.0, 44.0]];
+// PCB mounting holes (same coordinates as the KiCad board, mirrored to the
+// enclosure coordinate system).  The set is symmetric, but keeping the
+// transform here documents the mapping.
+pcb_holes_ki = [[4.0, 4.0], [51.0, 4.0], [4.0, 44.0], [51.0, 44.0]];
+pcb_holes = [for (p = pcb_holes_ki) [p[0], board_y(p[1])]];
 standoff_od = 6.0;
 standoff_pilot_d = 2.7;   // M3 self-tapping screw pilot
 standoff_pilot_depth = 5.0;
@@ -132,6 +145,13 @@ module y_slot(cx_, cz_, w, h, r, y0, y1) {
                 rounded_rect_2d(w, h, r);
 }
 
+// Place a box using a KiCad-space Y origin and Y size.  The box is mirrored
+// into enclosure space so its top-view orientation matches the PCB top side.
+module board_box(x, y_ki, w, h_y, z, h_z) {
+    translate([x, board_y(y_ki + h_y), z])
+        cube([w, h_y, h_z]);
+}
+
 // --------------------------------------------------------------------------
 // Base
 // --------------------------------------------------------------------------
@@ -174,12 +194,13 @@ module base() {
                 cylinder(d = boss_pilot_d,
                          h = boss_pilot_depth + 0.2);
 
-        // USB-C opening in the top wall
+        // USB-C opening.  With the board Y mirrored, the ESP32 USB end is
+        // on the +Y wall.
         y_slot(usb_x, usb_z, usb_w, usb_h, usb_r,
-               outer_y0 - 0.5, cav_y0 + 0.5);
+               cav_y1 - 0.5, outer_y1 + 0.5);
 
-        // CC1101 SMA/antenna opening in the bottom wall
-        translate([sma_x, (outer_y1 + cav_y1) / 2, sma_z])
+        // CC1101 SMA/antenna opening on the -Y wall.
+        translate([sma_x, (outer_y0 + cav_y0) / 2, sma_z])
             rotate([90, 0, 0])
                 cylinder(d = sma_hole_d, h = wall + 1.0, center = true);
     }
@@ -225,20 +246,20 @@ module lid() {
 
         // Ventilation slots above the ESP32-S3 antenna area
         for (x = [12.0, 15.0, 18.0, 21.0, 24.0])
-            translate([x, 27.0, inner_h - 0.5])
+            translate([x, board_y(27.0), inner_h - 0.5])
                 linear_extrude(height = lid_t + 1.0)
                     rounded_rect_2d(2.0, 10.0, 1.0);
 
         // Ventilation slots above the CC1101 module
         for (x = [34.5, 37.5, 40.5, 43.5])
-            translate([x, 25.0, inner_h - 0.5])
+            translate([x, board_y(25.0), inner_h - 0.5])
                 linear_extrude(height = lid_t + 1.0)
                     rounded_rect_2d(2.0, 10.0, 1.0);
 
-        // Power-LED window (D1) with a shallow lens recess
-        translate([31.9, 41.0, inner_h - 0.5])
+        // Power-LED window (D1, KiCad x=31.9, y=7) with a shallow lens recess
+        translate([31.9, board_y(7.0), inner_h - 0.5])
             cylinder(d = 3.0, h = lid_t + 1.0);
-        translate([31.9, 41.0, inner_h + lid_t - 0.8])
+        translate([31.9, board_y(7.0), inner_h + lid_t - 0.8])
             cylinder(d = 5.0, h = 0.81);
     }
 }
@@ -253,29 +274,26 @@ module mockup() {
 
     // ESP32-S3 SuperMini female headers (two 1x10 strips)
     color([0.1, 0.1, 0.1, 0.5]) {
-        translate([8.65, 3.05, pcb_top]) cube([2.54, 25.4, header_h]);
-        translate([23.89, 3.05, pcb_top]) cube([2.54, 25.4, header_h]);
+        board_box(8.65, 3.05, 2.54, 25.4, pcb_top, header_h);
+        board_box(23.89, 3.05, 2.54, 25.4, pcb_top, header_h);
     }
 
     // ESP32-S3 module PCB and USB-C connector
     color([0.1, 0.35, 0.8, 0.35]) {
-        translate([8.54, 4.0, module_pcb_bottom])
-            cube([18.0, 23.5, module_pcb_t]);
-        translate([13.0, 3.4, module_pcb_top])
-            cube([9.0, 7.0, 3.5]);
+        board_box(8.54, 4.0, 18.0, 23.5, module_pcb_bottom, module_pcb_t);
+        board_box(13.0, 3.4, 9.0, 7.0, module_pcb_top, 3.5);
     }
 
     // CC1101 2x4 female header
     color([0.1, 0.1, 0.1, 0.5])
-        translate([34.42, 12.33, pcb_top])
-            cube([10.16, 5.08, header_h]);
+        board_box(34.42, 12.33, 10.16, 5.08, pcb_top, header_h);
 
-    // CC1101 module PCB and SMA barrel
+    // CC1101 module PCB and SMA barrel.  The barrel projects 5.7 mm from the
+    // module edge (KiCad y=42..47.7) toward the antenna opening in the -Y wall.
     color([0.2, 0.2, 0.75, 0.35]) {
-        translate([32.0, 12.0, module_pcb_bottom])
-            cube([15.0, 30.0, module_pcb_t]);
-        translate([sma_x, 42.0, sma_center_z - 3.1])
-            rotate([90, 0, 0])
+        board_box(32.0, 12.0, 15.0, 30.0, module_pcb_bottom, module_pcb_t);
+        translate([sma_x, board_y(47.7), sma_center_z - 3.1])
+            rotate([-90, 0, 0])
                 cylinder(d = 6.2, h = 5.7);
     }
 }

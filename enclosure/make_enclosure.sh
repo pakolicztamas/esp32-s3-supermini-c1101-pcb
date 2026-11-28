@@ -32,9 +32,13 @@ render_png() {
     fi
 }
 
-# Base with a translucent PCB/module mock-up, showing the USB-C and antenna
-# openings as well as the PCB standoffs.
+# Base with a translucent PCB/module mock-up, viewed from the USB end.
 render_png previews/box_base_fit.png \
+    -D 'part="base_mockup"' \
+    --camera=-95,143,110,27.5,24,10
+
+# The opposite end, showing the CC1101 SMA/antenna opening.
+render_png previews/box_base_antenna.png \
     -D 'part="base_mockup"' \
     --camera=-95,-95,110,27.5,24,10
 
@@ -52,5 +56,6 @@ ls -lh \
     enclosure/c1101pcb_box_base.stl \
     enclosure/c1101pcb_box_lid.stl \
     previews/box_base_fit.png \
+    previews/box_base_antenna.png \
     previews/box_lid_preview.png \
     previews/box_assembly.png
