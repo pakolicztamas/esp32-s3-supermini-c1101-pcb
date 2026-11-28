@@ -362,3 +362,7 @@ with KiCad 9.0.2, but you should review the plots and verify the module
 pinouts against your actual hardware before ordering. The author accepts
 no liability for damaged modules, regulatory non-compliance, or other
 consequences of building or using this board.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
