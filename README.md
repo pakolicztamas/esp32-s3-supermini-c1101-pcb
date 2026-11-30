@@ -209,9 +209,8 @@ void setup() {
   header footprint and pin spacing are the same, but this board's silk
   and SMA keep-out are drawn for a **30 mm** body. A 28 mm module fits
   electrically; its SMA sits about 2 mm farther from the board edge and
-  the silk outline will be slightly long. Dimension reference:
-  [`research/cc1101_dims_big.jpg`](research/cc1101_dims_big.jpg); module
-  photo: [`research/cc1101_module.jpg`](research/cc1101_module.jpg).
+  the silk outline will be slightly long. Check the vendor's dimension
+  drawing and photo for your specific module.
 - **CC1101 pinout:** vendor pinouts are not always identical. Before
   inserting a module, buzz out pin 1 to the SMA shell/ground and confirm
   pin 2 is VCC. The expected order is
@@ -220,11 +219,9 @@ void setup() {
   5 V, but this board feeds **3.3 V**. That is safe for both regulated
   and 3.3 V-only modules. Never feed 5 V into the VCC pin.
 - **ESP32-S3 SuperMini:** pin order varies between clones. Compare your
-  board's silkscreen with the reference photo in
-  [`research/esp32s3_board.png`](research/esp32s3_board.png) and the
-  pinout diagram in
-  [`research/esp32s3_pinout.png`](research/esp32s3_pinout.png). If the
-  right-header order differs, the pin table above will not match.
+  board's silkscreen with the vendor's pinout diagram for the exact
+  variant you have. If the right-header order differs, the pin table
+  above will not match.
 - **ESP32 antenna:** the module's PCB antenna is at the bottom end
   (opposite the USB connector). Keep that area clear of copper and metal.
 
@@ -300,7 +297,6 @@ c1101pcb/
 ├── enclosure/               # OpenSCAD source, STLs and print notes
 ├── previews/                # board and enclosure previews
 ├── docs/                    # wiring diagram (SVG + PNG)
-├── research/                # module photos and dimension references
 ├── BOM.csv
 ├── drc.rpt
 ├── requirements.txt         # Python preview/doc dependencies
